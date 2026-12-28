@@ -10,6 +10,7 @@
 
 - 장소: **DDP 아트홀 1관** (동대문디자인플라자), 서울특별시 중구 을지로 281
 - 사이트 주소: **https://bbk-events.github.io/bbk-2026-all-invite/**
+- 오시는 길 섹션은 콘서트 초대장 원본 페이지의 "오시는 길" 포맷(안내 지도 · 지상/지하 동선 · 슬로프 현장 사진 · 현장 안내)을 그대로 씁니다.
 - 빌드 도구 없이 정적 파일만으로 동작하며, GitHub Pages로 서빙합니다.
 
 ## 손님 화면 흐름
@@ -32,6 +33,8 @@
 | `assets/begins_poster.jpg` | 오디션 공식 포스터 900×1125 |
 | `assets/countdown_poster.jpg` | 콘서트 공식 포스터 900×1211 |
 | `assets/countdown_timetable.jpg` | 콘서트 타임테이블 900×1125 |
+| `assets/ddp_ticket_booth_map.png` | 오시는 길 안내 지도 — 지상 동선 · 지하 동선(A1) · A2 게이트 티켓부스 1080×1350 |
+| `assets/ddp_slope_guide.jpg` | 오시는 길 현장 사진 — 디자인장터 옆 오르막길 슬로프(경사로) 594×225 |
 | `assets/og.jpg` | 링크 미리보기 카드 1200×630 (카카오톡 · iMessage · X) |
 | `assets/favicon.png` | 파비콘 128×128 |
 | `robots.txt`, `.nojekyll` | 검색엔진 수집 차단 + GitHub Pages 정적 서빙 |

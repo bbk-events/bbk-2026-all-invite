@@ -857,9 +857,13 @@ main { display: block; padding-bottom: 8px; }
 .mc__label { font-size: 9.5px; letter-spacing: 0.2em; color: var(--gold); }
 .mc__name { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: var(--gold-soft); }
 
-/* timetable */
+/* timetable — full-width block below the poster + info grid (no empty left column) */
+.timetable-block {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
 .timetable {
-  margin: 22px 0 0;
+  margin: 0;
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;

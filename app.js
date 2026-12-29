@@ -684,6 +684,47 @@
     scrollToRegister(!STATE.done);
   });
 
+  /* ── 9b. information gallery lightbox ──────────────────────── */
+  var lightbox = $('lightbox'), lightboxImg = $('lightboxImg');
+  var lightboxClose = $('lightboxClose'), lightboxTitle = $('lightboxTitle');
+  var infoCards = document.querySelectorAll('.info-card');
+  var lastFocused = null;
+
+  function openLightbox(card) {
+    if (!lightbox || !lightboxImg) return;
+    var img = card.querySelector('img');
+    if (!img) return;
+    lastFocused = card;
+    lightboxImg.src = img.getAttribute('src');
+    lightboxImg.alt = img.getAttribute('alt') || '';
+    if (lightboxTitle) lightboxTitle.textContent = card.getAttribute('data-info-title') || '';
+    lightbox.hidden = false;
+    document.body.classList.add('lightbox-open');
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightboxImg.removeAttribute('src');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+    lastFocused = null;
+  }
+
+  Array.prototype.forEach.call(infoCards, function (card) {
+    card.addEventListener('click', function () { openLightbox(card); });
+  });
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) closeLightbox();
+  });
+
   /* ── 10. optional server-side status checks (fail silently) ── */
   function fetchJson(url, timeoutMs) {
     var controller = null, timer = null;

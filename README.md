@@ -10,7 +10,9 @@
 
 - 장소: **DDP 아트홀 1관** (동대문디자인플라자), 서울특별시 중구 을지로 281
 - 사이트 주소: **https://bbk-events.github.io/bbk-2026-all-invite/**
-- 오시는 길 섹션은 콘서트 초대장 원본 페이지의 "오시는 길" 포맷(안내 지도 · 지상/지하 동선 · 슬로프 현장 사진 · 현장 안내)을 그대로 씁니다.
+- 오시는 길 섹션은 콘서트 초대장 원본 페이지의 "오시는 길" 포맷(안내 지도 · 지상/지하 동선 · 슬로프 현장 사진 · 현장 안내)을 그대로 쓰며, 제목은 **티켓부스 찾아오는 길**(A2 게이트 앞 티켓부스)입니다.
+- 티켓부스 운영 시간(14:00–23:00) · 18:30 입장 · 19:00 공연 시작 · 입·퇴장 안내(손목밴드 착용 시 자유 입·퇴장)를 함께 안내합니다.
+- 공식 안내 포스터 3종(SITE MAP · OPENING TIME · NOT ALLOWED)을 **안내 사항** 갤러리로 넣고, 누르면 크게 보는 라이트박스를 제공합니다.
 - 빌드 도구 없이 정적 파일만으로 동작하며, GitHub Pages로 서빙합니다.
 
 ## 손님 화면 흐름
@@ -26,15 +28,18 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 페이지 본문 (히어로 · 마감 안내 · 등록 폼 · 오디션 · 콘서트 · 오시는 길 · 푸터) |
+| `index.html` | 페이지 본문 (히어로 · 마감 안내 · 등록 폼 · 오디션 · 콘서트 · 운영 시간 · 티켓부스 찾아오는 길 · 안내 사항 · 푸터) |
 | `styles.css` | 옵시디언 `#08090E` 캔버스 + 네온 민트·시안·바이올렛 포인트, 모바일 우선(480px) · 데스크톱(760px) |
-| `app.js` | 카운트다운, 입력 검증, 생년월일 정규화, 두 등록처 병렬 전송, 마감 상태 전환, 완료 화면 |
+| `app.js` | 카운트다운, 입력 검증, 생년월일 정규화, 두 등록처 병렬 전송, 마감 상태 전환, 완료 화면, 안내 사항 라이트박스 |
 | `config.js` | 행사 시각 · 콘서트 마감 시각 · 두 등록처 주소 설정 |
 | `assets/begins_poster.jpg` | 오디션 공식 포스터 900×1125 |
 | `assets/countdown_poster.jpg` | 콘서트 공식 포스터 900×1211 |
 | `assets/countdown_timetable.jpg` | 콘서트 타임테이블 900×1125 |
-| `assets/ddp_ticket_booth_map.png` | 오시는 길 안내 지도 — 지상 동선 · 지하 동선(A1) · A2 게이트 티켓부스 1080×1350 |
-| `assets/ddp_slope_guide.jpg` | 오시는 길 현장 사진 — 디자인장터 옆 오르막길 슬로프(경사로) 594×225 |
+| `assets/ddp_ticket_booth_map.png` | 티켓부스 찾아오는 길 안내 지도 — 지상 동선 · 지하 동선(A1) · A2 게이트 티켓부스 1080×1350 (`tools/make_sitemap.py`로 생성) |
+| `assets/ddp_slope_guide.jpg` | 티켓부스 찾아오는 길 현장 사진 — 디자인장터 옆 오르막길 슬로프(경사로) 594×225 |
+| `assets/info-sitemap.jpg` | 안내 사항 — INFORMATION SITE MAP 1080×1350 |
+| `assets/info-opening-time.jpg` | 안내 사항 — INFORMATION OPENING TIME (14:00–23:00 / 18:30 / 19:00) 1080×1350 |
+| `assets/info-not-allowed.jpg` | 안내 사항 — INFORMATION NOT ALLOWED 반입 금지 물품 1080×1350 |
 | `assets/og.jpg` | 링크 미리보기 카드 1200×630 (카카오톡 · iMessage · X) |
 | `assets/favicon.png` | 파비콘 128×128 |
 | `robots.txt`, `.nojekyll` | 검색엔진 수집 차단 + GitHub Pages 정적 서빙 |
